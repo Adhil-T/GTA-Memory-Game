@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2 Player Memory Game - 100 Cards</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>🧠 2 Player Memory Game</h1>
+
+    <div class="scoreboard">
+
+        <div class="player active" id="player1">
+            <h2>Player 1</h2>
+            <p>Score: <span id="score1">0</span></p>
+        </div>
+
+        <div class="player" id="player2">
+            <h2>Player 2</h2>
+            <p>Score: <span id="score2">0</span></p>
+        </div>
+
+    </div>
+
+    <div class="info">
+        <h3 id="turn">Player 1's Turn</h3>
+        <p>Moves: <span id="moves">0</span></p>
+    </div>
+
+    <div id="gameBoard" class="game-board">
+
+        <!-- 100 Cards -->
+
+        <div class="card" data-index="0"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="1"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="2"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="3"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="4"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="5"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="6"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="7"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="8"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="9"><div class="front">?</div><div class="back"></div></div>
+
+        <div class="card" data-index="10"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="11"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="12"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="13"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="14"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="15"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="16"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="17"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="18"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="19"><div class="front">?</div><div class="back"></div></div>
+
+        <div class="card" data-index="20"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="21"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="22"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="23"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="24"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="25"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="26"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="27"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="28"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="29"><div class="front">?</div><div class="back"></div></div>
+
+        <div class="card" data-index="30"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="31"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="32"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="33"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="34"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="35"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="36"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="37"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="38"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="39"><div class="front">?</div><div class="back"></div></div>
+
+        <div class="card" data-index="40"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="41"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="42"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="43"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="44"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="45"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="46"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="47"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="48"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="49"><div class="front">?</div><div class="back"></div></div>
+
+        <div class="card" data-index="50"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="51"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="52"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="53"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="54"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="55"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="56"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="57"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="58"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="59"><div class="front">?</div><div class="back"></div></div>
+
+        <div class="card" data-index="60"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="61"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="62"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="63"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="64"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="65"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="66"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="67"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="68"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="69"><div class="front">?</div><div class="back"></div></div>
+
+        <div class="card" data-index="70"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="71"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="72"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="73"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="74"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="75"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="76"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="77"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="78"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="79"><div class="front">?</div><div class="back"></div></div>
+
+        <div class="card" data-index="80"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="81"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="82"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="83"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="84"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="85"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="86"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="87"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="88"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="89"><div class="front">?</div><div class="back"></div></div>
+
+        <div class="card" data-index="90"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="91"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="92"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="93"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="94"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="95"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="96"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="97"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="98"><div class="front">?</div><div class="back"></div></div>
+        <div class="card" data-index="99"><div class="front">?</div><div class="back"></div></div>
+
+    </div>
+
+    <button id="restart">Restart Game</button>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
