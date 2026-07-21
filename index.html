@@ -2,153 +2,253 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2 Player Memory Game - 100 Cards</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Playlo Arcade - Minimal Pocket Games</title>
+    <link rel="stylesheet" href="playlo-theme.css">
+    <style>
+        .hero-section {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            position: relative;
+            overflow: hidden;
+        }
 
-    <link rel="stylesheet" href="style.css">
+        .hero-title {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            max-width: 480px;
+            margin: 0 auto 18px auto;
+            line-height: 1.4;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .featured-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .featured-header h2 {
+            font-size: 18px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .featured-card-inner {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .featured-card-inner {
+                grid-template-columns: 100px 1fr auto;
+            }
+        }
+
+        .game-icon-box {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #38bdf8, #2563eb);
+            border-radius: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 44px;
+            box-shadow: 0 8px 16px rgba(37, 99, 235, 0.25);
+            margin: 0 auto;
+            border: 3px solid white;
+            animation: bounceIcon 3s infinite ease-in-out;
+        }
+
+        @keyframes bounceIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .game-info h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .badges-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .stat-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 12px 8px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-card .value {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--grass-dark);
+            margin-top: 2px;
+        }
+
+        .stat-card .label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+    </style>
 </head>
 <body>
 
-    <h1>🧠 2 Player Memory Game</h1>
+    <!-- Top Navigation Header -->
+    <header class="playlo-header">
+        <a href="index.html" class="logo-container">
+            <div class="logo-badge">🕹️</div>
+            <div>
+                <span class="logo-text">Playlo</span>
+                <span class="logo-tag">Arcade</span>
+            </div>
+        </a>
+        <div class="header-actions">
+            <button class="icon-btn sound-toggle-btn" title="Toggle Sound">🔊</button>
+        </div>
+    </header>
 
-    <div class="scoreboard">
+    <!-- Main Content -->
+    <main class="main-container">
+        
+        <!-- Welcome Hero Banner -->
+        <section class="hero-section">
+            <h1 class="hero-title">Playlo Pocket Arcade ✨</h1>
+            <p class="hero-subtitle">
+                Minimal, fast HTML5 mini-games with instant sound effects and tactile feedback.
+            </p>
+            <div class="hero-buttons">
+                <a href="game.html" class="btn btn-primary" style="padding: 12px 20px;">
+                    <span>🚀 Quick Play</span>
+                </a>
+                <a href="games.html" class="btn btn-accent" style="padding: 12px 20px;">
+                    <span>🎮 All Games</span>
+                </a>
+            </div>
+        </section>
 
-        <div class="player active" id="player1">
-            <h2>Player 1</h2>
-            <p>Score: <span id="score1">0</span></p>
+        <!-- Featured Game Section -->
+        <div class="featured-header">
+            <h2>🌟 Featured Game</h2>
+            <a href="games.html" style="font-weight: 700; color: #1e3a8a; text-decoration: none; font-size: 13px;">View Catalog →</a>
         </div>
 
-        <div class="player" id="player2">
-            <h2>Player 2</h2>
-            <p>Score: <span id="score2">0</span></p>
+        <section class="arcade-card">
+            <div class="featured-card-inner">
+                <div class="game-icon-box">🧠</div>
+                <div class="game-info">
+                    <h3>Emoji Memory Match</h3>
+                    <div class="badges-list">
+                        <span class="badge badge-green">🧩 Puzzle</span>
+                        <span class="badge badge-blue">👥 1-2 Players</span>
+                        <span class="badge badge-yellow">⭐ 3 Levels</span>
+                    </div>
+                    <div>
+                        <a href="developer.html?dev=Aswadh" class="dev-badge-popup">
+                            💡 Idea by: <span>Aswadh</span>
+                        </a>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 13px; line-height: 1.4;">
+                        Match emoji pairs across Easy, Medium, Hard, or 60-card Ultimate Arena.
+                    </p>
+                </div>
+                <div>
+                    <a href="game.html" class="btn btn-primary" style="width: 100%; padding: 12px; text-align: center;">
+                        <span>▶️ Play Now</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Stats Overview -->
+        <div class="featured-header">
+            <h2>📊 Quick Stats</h2>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="label">Games</div>
+                <div class="value" id="statsGamesPlayed">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Best Easy</div>
+                <div class="value" id="statsBestTime">--</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Pairs Matched</div>
+                <div class="value" id="statsPairsMatched">0</div>
+            </div>
         </div>
 
-    </div>
+    </main>
 
-    <div class="info">
-        <h3 id="turn">Player 1's Turn</h3>
-        <p>Moves: <span id="moves">0</span></p>
-    </div>
+    <!-- Bottom / Mobile Navigation Bar -->
+    <nav class="playlo-nav">
+        <a href="index.html" class="nav-item active">
+            <span class="nav-icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="games.html" class="nav-item">
+            <span class="nav-icon">🎮</span>
+            <span>Games</span>
+        </a>
+        <a href="stats.html" class="nav-item">
+            <span class="nav-icon">🏆</span>
+            <span>Stats</span>
+        </a>
+        <a href="credits.html" class="nav-item">
+            <span class="nav-icon">ℹ️</span>
+            <span>Credits</span>
+        </a>
+    </nav>
 
-    <div id="gameBoard" class="game-board">
-
-        <!-- 100 Cards -->
-
-        <div class="card" data-index="0"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="1"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="2"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="3"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="4"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="5"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="6"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="7"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="8"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="9"><div class="front">?</div><div class="back"></div></div>
-
-        <div class="card" data-index="10"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="11"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="12"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="13"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="14"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="15"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="16"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="17"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="18"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="19"><div class="front">?</div><div class="back"></div></div>
-
-        <div class="card" data-index="20"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="21"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="22"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="23"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="24"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="25"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="26"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="27"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="28"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="29"><div class="front">?</div><div class="back"></div></div>
-
-        <div class="card" data-index="30"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="31"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="32"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="33"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="34"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="35"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="36"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="37"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="38"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="39"><div class="front">?</div><div class="back"></div></div>
-
-        <div class="card" data-index="40"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="41"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="42"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="43"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="44"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="45"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="46"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="47"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="48"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="49"><div class="front">?</div><div class="back"></div></div>
-
-        <div class="card" data-index="50"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="51"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="52"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="53"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="54"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="55"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="56"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="57"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="58"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="59"><div class="front">?</div><div class="back"></div></div>
-
-        <div class="card" data-index="60"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="61"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="62"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="63"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="64"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="65"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="66"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="67"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="68"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="69"><div class="front">?</div><div class="back"></div></div>
-
-        <div class="card" data-index="70"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="71"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="72"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="73"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="74"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="75"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="76"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="77"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="78"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="79"><div class="front">?</div><div class="back"></div></div>
-
-        <div class="card" data-index="80"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="81"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="82"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="83"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="84"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="85"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="86"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="87"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="88"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="89"><div class="front">?</div><div class="back"></div></div>
-
-        <div class="card" data-index="90"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="91"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="92"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="93"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="94"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="95"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="96"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="97"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="98"><div class="front">?</div><div class="back"></div></div>
-        <div class="card" data-index="99"><div class="front">?</div><div class="back"></div></div>
-
-    </div>
-
-    <button id="restart">Restart Game</button>
-
-    <script src="script.js"></script>
-
+    <script src="audio-effects.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const stats = JSON.parse(localStorage.getItem('playlo_stats') || '{"gamesPlayed":0,"pairsMatched":0,"bestTimeEasy":null}');
+            document.getElementById('statsGamesPlayed').textContent = stats.gamesPlayed || 0;
+            document.getElementById('statsPairsMatched').textContent = stats.pairsMatched || 0;
+            document.getElementById('statsBestTime').textContent = stats.bestTimeEasy ? `${stats.bestTimeEasy}s` : '--';
+        });
+    </script>
 </body>
 </html>

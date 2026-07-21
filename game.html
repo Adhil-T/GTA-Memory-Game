@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Emoji Memory Match - Playlo Arcade</title>
+    <link rel="stylesheet" href="playlo-theme.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="game-page">
+
+    <!-- Top Navigation Header -->
+    <header class="playlo-header">
+        <a href="index.html" class="logo-container">
+            <div class="logo-badge">🧠</div>
+            <div>
+                <span class="logo-text">Memory</span>
+                <span class="logo-tag">Match</span>
+            </div>
+        </a>
+        <div class="header-actions">
+            <a href="games.html" class="btn btn-secondary" onclick="if (document.referrer.includes(window.location.host)) { history.back(); return false; }" style="padding: 8px 14px; font-size: 13px; gap: 4px;">← Exit</a>
+            <button class="icon-btn sound-toggle-btn" title="Toggle Sound">🔊</button>
+        </div>
+    </header>
+
+    <!-- Main Game Container -->
+    <main class="main-container game-container">
+
+        <!-- ================== PRE-GAME SETUP VIEW ================== -->
+        <section id="setupView" class="setup-modal glass-card">
+            <div class="setup-header">
+                <h2>🎮 Emoji Memory Match</h2>
+                <div>
+                    <a href="developer.html?dev=Aswadh" class="dev-badge-popup" style="margin-top: 4px;">
+                        💡 Idea by: <span>Aswadh</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mode Selection -->
+            <div class="setup-group">
+                <label class="setup-label">Mode</label>
+                <div class="mode-selector">
+                    <div class="mode-option active" data-mode="single" onclick="selectMode('single')">
+                        <span class="mode-icon">👤</span>
+                        <div class="mode-info">
+                            <h4>Solo</h4>
+                            <p>Beat clock & moves</p>
+                        </div>
+                    </div>
+                    <div class="mode-option" data-mode="multi" onclick="selectMode('multi')">
+                        <span class="mode-icon">👥</span>
+                        <div class="mode-info">
+                            <h4>2-Player</h4>
+                            <p>Turn-based duel</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Player Names Input (Multiplayer / Custom) -->
+            <div id="playerNamesGroup" class="setup-group" style="display: none;">
+                <label class="setup-label">Names</label>
+                <div class="names-grid">
+                    <div>
+                        <input type="text" id="p1NameInput" class="custom-input" value="Player 1" maxlength="10">
+                    </div>
+                    <div>
+                        <input type="text" id="p2NameInput" class="custom-input" value="Player 2" maxlength="10">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Difficulty Selection -->
+            <div class="setup-group">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <label class="setup-label">Difficulty</label>
+                    <span id="multiplayerRuleBadge" class="badge badge-purple" style="display: none;">👑 Arena Unlocked</span>
+                </div>
+                
+                <div class="difficulty-grid" id="difficultyContainer">
+                    <!-- Easy -->
+                    <div class="diff-card active" data-diff="easy" onclick="selectDifficulty('easy')">
+                        <div class="diff-title">🟢 Easy</div>
+                        <div class="diff-cards-count">20 Cards • Full Grid</div>
+                    </div>
+
+                    <!-- Medium -->
+                    <div class="diff-card" data-diff="medium" onclick="selectDifficulty('medium')">
+                        <div class="diff-title">🟡 Medium</div>
+                        <div class="diff-cards-count">24 Cards • Full Grid</div>
+                    </div>
+
+                    <!-- Hard -->
+                    <div class="diff-card" data-diff="hard" onclick="selectDifficulty('hard')">
+                        <div class="diff-title">🔴 Hard</div>
+                        <div class="diff-cards-count">40 Cards • Full Grid</div>
+                    </div>
+
+                    <!-- Ultimate (Multiplayer Default) -->
+                    <div class="diff-card ultimate" data-diff="ultimate" id="diffUltimate" style="display: none;" onclick="selectDifficulty('ultimate')">
+                        <div class="diff-title">👑 Ultimate</div>
+                        <div class="diff-cards-count">60 Cards • Arena Grid</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Launch Button -->
+            <button id="startGameBtn" class="btn btn-primary" style="width: 100%; padding: 16px; font-size: 16px; margin-top: 8px;">
+                <span>🚀 Start Game</span>
+            </button>
+        </section>
+
+
+        <!-- ================== ACTIVE GAMEPLAY VIEW ================== -->
+        <section id="gameplayView" class="gameplay-section" style="display: none;">
+            
+            <!-- Sticky Scoreboard / HUD -->
+            <div class="game-hud">
+                
+                <!-- Single Player HUD -->
+                <div id="singleHud" class="hud-panel single-hud">
+                    <div class="hud-item">
+                        <span class="hud-label">Time</span>
+                        <span id="timerText" class="hud-val">00:00</span>
+                    </div>
+                    <div class="hud-item">
+                        <span class="hud-label">Moves</span>
+                        <span id="movesText" class="hud-val">0</span>
+                    </div>
+                    <div class="hud-item">
+                        <span class="hud-label">Rating</span>
+                        <span id="starsMeter" class="hud-val">⭐⭐⭐</span>
+                    </div>
+                </div>
+
+                <!-- Multiplayer HUD -->
+                <div id="multiHud" class="hud-panel multi-hud" style="display: none;">
+                    <div id="player1Card" class="mp-player-card active">
+                        <div class="p-name" id="p1Display">P1</div>
+                        <div class="p-score"><span id="score1">0</span></div>
+                    </div>
+
+                    <div class="turn-indicator">
+                        <span id="turnText" class="turn-pill">✨ P1's Turn</span>
+                    </div>
+
+                    <div id="player2Card" class="mp-player-card">
+                        <div class="p-name" id="p2Display">P2</div>
+                        <div class="p-score"><span id="score2">0</span></div>
+                    </div>
+                </div>
+
+                <div class="hud-actions">
+                    <button id="restartBtn" class="btn btn-secondary" style="padding: 8px 14px; font-size: 13px;" title="Restart">🔄 Reset</button>
+                </div>
+            </div>
+
+            <!-- Scrollable / Responsive Game Board -->
+            <div id="gameBoard" class="game-board grid-easy">
+                <!-- Cards injected by script.js -->
+            </div>
+
+            <!-- Arcade Control Deck & Live Tip Footer (Fills Bottom Space) -->
+            <div id="arcadeBottomDeck" class="arcade-bottom-deck">
+                <div class="deck-left">
+                    <span id="streakBadge" class="streak-badge" style="display: none;">🔥 Streak: <strong id="streakCount">0</strong>x</span>
+                    <span id="tipBadge" class="tip-badge">💡 Tip: Memorize corner emojis first!</span>
+                </div>
+                <div class="deck-right">
+                    <span class="pairs-left-badge">🧩 Remaining: <strong id="pairsLeftCount">12</strong></span>
+                    <button id="quickPeekBtn" class="btn btn-accent peek-btn" title="Peek at all cards for 1 second">👁️ Peek (1)</button>
+                    <button id="changeModeBtn" class="btn btn-secondary mode-btn" title="Back to Setup Mode Selection">⚙️ Mode</button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ================== VICTORY CELEBRATION MODAL ================== -->
+    <div id="victoryOverlay" class="victory-overlay" style="display: none;">
+        <canvas id="confettiCanvas"></canvas>
+        <div class="victory-card glass-card">
+            <div id="victoryEmoji" class="victory-emoji">🎉</div>
+            <h2 id="victoryTitle" class="victory-title">Completed!</h2>
+            <p id="victorySubtitle" class="victory-subtitle">Great memory recall!</p>
+            
+            <div id="victoryStats" class="victory-stats-box">
+                <!-- Injected dynamically -->
+            </div>
+
+            <div class="victory-buttons">
+                <button id="playAgainBtn" class="btn btn-primary" style="padding: 12px;">
+                    <span>🔄 Play Again</span>
+                </button>
+                <button id="changeSetupBtn" class="btn btn-accent" style="padding: 12px;">
+                    <span>⚙️ Change Setup</span>
+                </button>
+                <a href="index.html" class="btn btn-secondary" style="padding: 12px;">
+                    <span>🏠 Menu</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="audio-effects.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

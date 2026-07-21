@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Playlo Games Catalog</title>
+    <link rel="stylesheet" href="playlo-theme.css">
+    <style>
+        .page-header {
+            text-align: center;
+            margin-bottom: 14px;
+        }
+        
+        .page-header h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-top: 2px;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+            scrollbar-width: none;
+        }
+        
+        .filter-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-pill {
+            padding: 6px 14px;
+            border-radius: 18px;
+            background: var(--glass-bg);
+            border: 1.5px solid var(--glass-border);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+
+        .filter-pill.active, .filter-pill:hover {
+            background: var(--grass-green);
+            color: white;
+            border-color: var(--grass-green);
+            box-shadow: 0 3px 10px rgba(34, 197, 94, 0.25);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .games-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1.5px solid rgba(255, 255, 255, 0.8);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .game-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .game-banner {
+            height: 110px;
+            background: linear-gradient(135deg, #38bdf8, #1d4ed8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 52px;
+            position: relative;
+        }
+
+        .game-banner.coming-soon {
+            background: linear-gradient(135deg, #94a3b8, #475569);
+            filter: grayscale(0.2);
+        }
+
+        .banner-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .badge-playable { background: var(--grass-green); color: white; }
+        .badge-locked { background: #f59e0b; color: white; }
+
+        .game-card-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .game-card-body h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+
+        .game-card-body p {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 10px;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Header -->
+    <header class="playlo-header">
+        <a href="index.html" class="logo-container">
+            <div class="logo-badge">🕹️</div>
+            <div>
+                <span class="logo-text">Playlo</span>
+                <span class="logo-tag">Arcade</span>
+            </div>
+        </a>
+        <div class="header-actions">
+            <button class="icon-btn sound-toggle-btn" title="Toggle Sound">🔊</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        
+        <div class="page-header">
+            <h1>🎮 Game Catalog</h1>
+            <p>Select a game or preview upcoming additions</p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <button class="filter-pill active" onclick="filterGames('all', this)">All (5)</button>
+            <button class="filter-pill" onclick="filterGames('playable', this)">🚀 Playable (1)</button>
+            <button class="filter-pill" onclick="filterGames('puzzle', this)">🧩 Puzzle (2)</button>
+            <button class="filter-pill" onclick="filterGames('arcade', this)">🕹️ Arcade (3)</button>
+        </div>
+
+        <!-- Games Grid -->
+        <div class="games-grid">
+            
+            <!-- Playable Game: Emoji Memory Match -->
+            <div class="game-card" data-category="playable puzzle">
+                <div class="game-banner">
+                    <span class="banner-badge badge-playable">Active</span>
+                    <div style="animation: bounceIcon 2.5s infinite ease-in-out;">🧠</div>
+                </div>
+                <div class="game-card-body">
+                    <div>
+                        <h3>Emoji Memory Match</h3>
+                        <div style="display:flex; gap:6px; margin-bottom: 6px;">
+                            <span class="badge badge-green">🧩 Puzzle</span>
+                            <span class="badge badge-blue">👥 1-2 Players</span>
+                        </div>
+                        <div>
+                            <a href="developer.html?dev=Aswadh" class="dev-badge-popup">
+                                💡 Idea by: <span>Aswadh</span>
+                            </a>
+                        </div>
+                        <p>Flip cards & clear grid! Play solo or 2-Player Arena.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span style="font-size: 11px; font-weight: 700; color: #16a34a;">⭐ 3 Levels</span>
+                        <a href="game.html" class="btn btn-primary" style="padding: 8px 16px; font-size: 13px;">
+                            <span>▶️ Play</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coming Soon: Flappy Hop -->
+            <div class="game-card" data-category="arcade">
+                <div class="game-banner coming-soon" style="background: linear-gradient(135deg, #facc15, #f97316);">
+                    <span class="banner-badge badge-locked">Soon</span>
+                    <div>🐥</div>
+                </div>
+                <div class="game-card-body">
+                    <div>
+                        <h3>Flappy Hop</h3>
+                        <div style="display:flex; gap:6px; margin-bottom: 6px;">
+                            <span class="badge badge-yellow">🕹️ Arcade</span>
+                        </div>
+                        <div>
+                            <a href="developer.html?dev=Playlo Team" class="dev-badge-popup">
+                                💡 Idea by: <span>Playlo Team</span>
+                            </a>
+                        </div>
+                        <p>Tap to flap through colorful pipes in this retro tribute.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span style="font-size: 11px; font-weight: 700; color: #94a3b8;">🔒 Locked</span>
+                        <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px; opacity: 0.6;" disabled>Locked</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coming Soon: Pixel Snake -->
+            <div class="game-card" data-category="arcade">
+                <div class="game-banner coming-soon" style="background: linear-gradient(135deg, #4ade80, #16a34a);">
+                    <span class="banner-badge badge-locked">Soon</span>
+                    <div>🐍</div>
+                </div>
+                <div class="game-card-body">
+                    <div>
+                        <h3>Pixel Snake</h3>
+                        <div style="display:flex; gap:6px; margin-bottom: 6px;">
+                            <span class="badge badge-green">🕹️ Arcade</span>
+                        </div>
+                        <div>
+                            <a href="developer.html?dev=Playlo Team" class="dev-badge-popup">
+                                💡 Idea by: <span>Playlo Team</span>
+                            </a>
+                        </div>
+                        <p>Slither through the grid and eat apples without crashing.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span style="font-size: 11px; font-weight: 700; color: #94a3b8;">🔒 Locked</span>
+                        <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px; opacity: 0.6;" disabled>Locked</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coming Soon: Fruit Slice -->
+            <div class="game-card" data-category="arcade">
+                <div class="game-banner coming-soon" style="background: linear-gradient(135deg, #f87171, #dc2626);">
+                    <span class="banner-badge badge-locked">Soon</span>
+                    <div>🍉</div>
+                </div>
+                <div class="game-card-body">
+                    <div>
+                        <h3>Fruit Slice</h3>
+                        <div style="display:flex; gap:6px; margin-bottom: 6px;">
+                            <span class="badge badge-purple">🕹️ Action</span>
+                        </div>
+                        <div>
+                            <a href="developer.html?dev=Playlo Team" class="dev-badge-popup">
+                                💡 Idea by: <span>Playlo Team</span>
+                            </a>
+                        </div>
+                        <p>Swipe across the touchscreen to slice flying fruits.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span style="font-size: 11px; font-weight: 700; color: #94a3b8;">🔒 Locked</span>
+                        <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px; opacity: 0.6;" disabled>Locked</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coming Soon: Block Stacker -->
+            <div class="game-card" data-category="puzzle">
+                <div class="game-banner coming-soon" style="background: linear-gradient(135deg, #a855f7, #6b21a8);">
+                    <span class="banner-badge badge-locked">Soon</span>
+                    <div>🧱</div>
+                </div>
+                <div class="game-card-body">
+                    <div>
+                        <h3>Block Stacker</h3>
+                        <div style="display:flex; gap:6px; margin-bottom: 6px;">
+                            <span class="badge badge-green">🧩 Puzzle</span>
+                        </div>
+                        <div>
+                            <a href="developer.html?dev=Playlo Team" class="dev-badge-popup">
+                                💡 Idea by: <span>Playlo Team</span>
+                            </a>
+                        </div>
+                        <p>Drop moving blocks perfectly to build the highest tower.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span style="font-size: 11px; font-weight: 700; color: #94a3b8;">🔒 Locked</span>
+                        <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px; opacity: 0.6;" disabled>Locked</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Bottom / Mobile Navigation Bar -->
+    <nav class="playlo-nav">
+        <a href="index.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="games.html" class="nav-item active">
+            <span class="nav-icon">🎮</span>
+            <span>Games</span>
+        </a>
+        <a href="stats.html" class="nav-item">
+            <span class="nav-icon">🏆</span>
+            <span>Stats</span>
+        </a>
+        <a href="credits.html" class="nav-item">
+            <span class="nav-icon">ℹ️</span>
+            <span>Credits</span>
+        </a>
+    </nav>
+
+    <script src="audio-effects.js"></script>
+    <script>
+        function filterGames(category, btn) {
+            document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+
+            const cards = document.querySelectorAll('.game-card');
+            cards.forEach(card => {
+                const cats = card.getAttribute('data-category');
+                if (category === 'all' || cats.includes(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            window.playloAudio.playPop(600);
+        }
+    </script>
+</body>
+</html>

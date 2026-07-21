@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playlo • Developer Profile</title>
+    <link rel="stylesheet" href="playlo-theme.css">
+    <style>
+        .dev-hero {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .dev-avatar {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--sky-blue), var(--sky-dark));
+            border: 3px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            box-shadow: 0 6px 16px rgba(14, 165, 233, 0.3);
+        }
+
+        .dev-name {
+            font-size: 26px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0;
+        }
+
+        .dev-tagline {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--sky-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .dev-bio {
+            font-size: 14px;
+            color: var(--text-muted);
+            max-width: 480px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .dev-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            width: 100%;
+            max-width: 440px;
+            margin-top: 8px;
+        }
+
+        .dev-stat-card {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 12px 8px;
+            text-align: center;
+        }
+
+        .dev-stat-val {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--grass-dark);
+        }
+
+        .dev-stat-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .dev-games-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .dev-games-header h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body>
+    <header class="playlo-header">
+        <a href="games.html" class="logo-container">
+            <div class="logo-badge">⭐</div>
+            <div>
+                <span class="logo-text">Playlo</span>
+                <span class="logo-tag">Creator</span>
+            </div>
+        </a>
+        <div class="header-actions">
+            <a href="games.html" class="btn btn-secondary" onclick="if (document.referrer.includes(window.location.host)) { history.back(); return false; }" style="padding: 8px 16px; font-size: 13px;">← Back</a>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Developer Profile Card -->
+        <section class="dev-hero">
+            <div class="dev-avatar" id="devIcon">💡</div>
+            <div>
+                <span class="badge badge-sky" style="margin-bottom: 6px;">Game Creator</span>
+                <h1 class="dev-name" id="devNameTitle">Aswadh</h1>
+            </div>
+            <div class="dev-tagline" id="devTagline">Original Idea & Concept Design</div>
+            <p class="dev-bio" id="devBioText">The creative mind behind Playlo's flagship Emoji Memory Match game. Passionate about designing snappy, tactile, and brain-boosting mobile arcade challenges.</p>
+
+            <div class="dev-stats-grid">
+                <div class="dev-stat-card">
+                    <div class="dev-stat-val" id="devGamesCount">1</div>
+                    <div class="dev-stat-label">Games</div>
+                </div>
+                <div class="dev-stat-card">
+                    <div class="dev-stat-val">⭐ 4.9</div>
+                    <div class="dev-stat-label">Rating</div>
+                </div>
+                <div class="dev-stat-card">
+                    <div class="dev-stat-val">🔥 Active</div>
+                    <div class="dev-stat-label">Status</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Games Created by this Developer -->
+        <div class="dev-games-header">
+            <h3 id="devGamesTitle">Games by Aswadh</h3>
+            <span class="badge badge-green">1 Available</span>
+        </div>
+
+        <section class="games-grid" id="devGamesGrid">
+            <!-- Game Card: Emoji Memory Match -->
+            <div class="game-card">
+                <div class="game-banner">
+                    <span class="banner-badge badge-playable">Active</span>
+                    <div>🧠</div>
+                </div>
+                <div class="game-card-body">
+                    <div>
+                        <h3>Emoji Memory Match</h3>
+                        <div style="display:flex; gap:6px; margin-bottom: 6px;">
+                            <span class="badge badge-green">🧩 Puzzle</span>
+                            <span class="badge badge-blue">👥 1-2 Players</span>
+                        </div>
+                        <div>
+                            <a href="developer.html?dev=Aswadh" class="dev-badge-popup">
+                                💡 Idea by: <span>Aswadh</span>
+                            </a>
+                        </div>
+                        <p>Flip cards & clear grid! Play solo or 2-Player Arena.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span style="font-size: 11px; font-weight: 700; color: #16a34a;">⭐ 3 Levels</span>
+                        <a href="game.html" class="btn btn-primary" style="padding: 8px 16px; font-size: 13px;">
+                            <span>▶️ Play</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Check dynamic URL parameter '?dev=...'
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const devParam = urlParams.get('dev') || 'Aswadh';
+
+            const devNameTitle = document.getElementById('devNameTitle');
+            const devGamesTitle = document.getElementById('devGamesTitle');
+            const devBioText = document.getElementById('devBioText');
+            const devIcon = document.getElementById('devIcon');
+
+            devNameTitle.textContent = devParam;
+            devGamesTitle.textContent = `Games by ${devParam}`;
+
+            if (devParam.toLowerCase() === 'aswadh') {
+                devIcon.textContent = '💡';
+                devBioText.textContent = "The creative mind behind Playlo's flagship Emoji Memory Match game. Passionate about designing snappy, tactile, and brain-boosting mobile arcade challenges.";
+            } else {
+                devIcon.textContent = '🎮';
+                devBioText.textContent = `Creative game developer and designer on the Playlo pocket arcade platform. Explore all games created with the vision of ${devParam}.`;
+            }
+        });
+    </script>
+</body>
+</html>

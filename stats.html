@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Playlo Leaderboards & Stats</title>
+    <link rel="stylesheet" href="playlo-theme.css">
+    <style>
+        .page-header {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        
+        .page-header h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .stats-grid-main {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .stats-grid-main {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .leaderboard-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+            border: 1.5px solid rgba(255, 255, 255, 0.8);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .leaderboard-card h3 {
+            font-size: 16px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #0f172a;
+            border-bottom: 1.5px solid #f1f5f9;
+            padding-bottom: 8px;
+        }
+
+        .record-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .record-row .label {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .record-row .val {
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .badges-section {
+            background: var(--glass-bg);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .badges-section h3 {
+            font-size: 16px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .badges-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .badge-box {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 14px;
+            padding: 12px 8px;
+            text-align: center;
+            border: 1.5px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .badge-box.unlocked {
+            background: #fef9c3;
+            border-color: #facc15;
+            box-shadow: 0 3px 10px rgba(250, 204, 21, 0.2);
+        }
+
+        .badge-box .icon {
+            font-size: 26px;
+            filter: grayscale(1);
+            opacity: 0.5;
+        }
+
+        .badge-box.unlocked .icon {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+
+        .badge-box .title {
+            font-size: 12px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .badge-box .desc {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Header -->
+    <header class="playlo-header">
+        <a href="index.html" class="logo-container">
+            <div class="logo-badge">🕹️</div>
+            <div>
+                <span class="logo-text">Playlo</span>
+                <span class="logo-tag">Arcade</span>
+            </div>
+        </a>
+        <div class="header-actions">
+            <button class="icon-btn sound-toggle-btn" title="Toggle Sound">🔊</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        
+        <div class="page-header">
+            <h1>🏆 Leaderboards & Records</h1>
+            <p>Your local high scores & achievement badges</p>
+        </div>
+
+        <!-- Overall Summary Box -->
+        <div class="glass-card" style="display: flex; justify-content: space-around; text-align: center; padding: 16px;">
+            <div>
+                <div style="font-size: 22px; font-weight: 800; color: #2563eb;" id="totGames">0</div>
+                <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total Games</div>
+            </div>
+            <div>
+                <div style="font-size: 22px; font-weight: 800; color: #16a34a;" id="totPairs">0</div>
+                <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Pairs Matched</div>
+            </div>
+        </div>
+
+        <!-- Single Player Difficulty Records -->
+        <div class="stats-grid-main">
+            <!-- Easy -->
+            <div class="leaderboard-card">
+                <h3>🟢 Easy (16 Cards)</h3>
+                <div class="record-row">
+                    <span class="label">Best Time:</span>
+                    <span class="val" id="easyTime">--</span>
+                </div>
+                <div class="record-row">
+                    <span class="label">Least Moves:</span>
+                    <span class="val" id="easyMoves">--</span>
+                </div>
+                <div class="record-row">
+                    <span class="label">Total Wins:</span>
+                    <span class="val" id="easyWins">0</span>
+                </div>
+            </div>
+
+            <!-- Medium -->
+            <div class="leaderboard-card">
+                <h3>🟡 Medium (24 Cards)</h3>
+                <div class="record-row">
+                    <span class="label">Best Time:</span>
+                    <span class="val" id="mediumTime">--</span>
+                </div>
+                <div class="record-row">
+                    <span class="label">Least Moves:</span>
+                    <span class="val" id="mediumMoves">--</span>
+                </div>
+                <div class="record-row">
+                    <span class="label">Total Wins:</span>
+                    <span class="val" id="mediumWins">0</span>
+                </div>
+            </div>
+
+            <!-- Hard -->
+            <div class="leaderboard-card">
+                <h3>🔴 Hard (36 Cards)</h3>
+                <div class="record-row">
+                    <span class="label">Best Time:</span>
+                    <span class="val" id="hardTime">--</span>
+                </div>
+                <div class="record-row">
+                    <span class="label">Least Moves:</span>
+                    <span class="val" id="hardMoves">--</span>
+                </div>
+                <div class="record-row">
+                    <span class="label">Total Wins:</span>
+                    <span class="val" id="hardWins">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2-Player Arena Record -->
+        <div class="leaderboard-card">
+            <h3>👑 2-Player Duel Records</h3>
+            <div style="display: flex; justify-content: space-around; text-align: center; padding: 6px 0;">
+                <div>
+                    <div style="font-size: 18px; font-weight: 800; color: #2563eb;" id="p1Wins">0</div>
+                    <div style="font-size: 11px; font-weight: 700; color: var(--text-muted);">P1 Wins</div>
+                </div>
+                <div>
+                    <div style="font-size: 18px; font-weight: 800; color: #16a34a;" id="p2Wins">0</div>
+                    <div style="font-size: 11px; font-weight: 700; color: var(--text-muted);">P2 Wins</div>
+                </div>
+                <div>
+                    <div style="font-size: 18px; font-weight: 800; color: #64748b;" id="draws">0</div>
+                    <div style="font-size: 11px; font-weight: 700; color: var(--text-muted);">Draws</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievements / Badges Section -->
+        <div class="badges-section">
+            <h3>🏅 Badges</h3>
+            <div class="badges-grid" id="badgesGrid">
+                <div class="badge-box" id="badge-first">
+                    <div class="icon">🥉</div>
+                    <div class="title">First Match</div>
+                    <div class="desc">Win 1 game</div>
+                </div>
+                <div class="badge-box" id="badge-speed">
+                    <div class="icon">⚡</div>
+                    <div class="title">Speed Demon</div>
+                    <div class="desc">Clear under 45s</div>
+                </div>
+                <div class="badge-box" id="badge-master">
+                    <div class="icon">🧠</div>
+                    <div class="title">Master Mind</div>
+                    <div class="desc">3⭐ on Hard</div>
+                </div>
+                <div class="badge-box" id="badge-arena">
+                    <div class="icon">👑</div>
+                    <div class="title">Arena Duelist</div>
+                    <div class="desc">Play 60-Card Duel</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <button class="btn btn-secondary" style="padding: 10px 20px; font-size: 13px;" onclick="resetStats()">🗑️ Reset Stats</button>
+        </div>
+
+    </main>
+
+    <!-- Bottom / Mobile Navigation Bar -->
+    <nav class="playlo-nav">
+        <a href="index.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="games.html" class="nav-item">
+            <span class="nav-icon">🎮</span>
+            <span>Games</span>
+        </a>
+        <a href="stats.html" class="nav-item active">
+            <span class="nav-icon">🏆</span>
+            <span>Stats</span>
+        </a>
+        <a href="credits.html" class="nav-item">
+            <span class="nav-icon">ℹ️</span>
+            <span>Credits</span>
+        </a>
+    </nav>
+
+    <script src="audio-effects.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadStats);
+
+        function loadStats() {
+            const stats = JSON.parse(localStorage.getItem('playlo_stats') || '{}');
+            
+            document.getElementById('totGames').textContent = stats.gamesPlayed || 0;
+            document.getElementById('totPairs').textContent = stats.pairsMatched || 0;
+
+            if (stats.easy) {
+                document.getElementById('easyTime').textContent = stats.easy.bestTime ? `${stats.easy.bestTime}s` : '--';
+                document.getElementById('easyMoves').textContent = stats.easy.bestMoves || '--';
+                document.getElementById('easyWins').textContent = stats.easy.wins || 0;
+            }
+            if (stats.medium) {
+                document.getElementById('mediumTime').textContent = stats.medium.bestTime ? `${stats.medium.bestTime}s` : '--';
+                document.getElementById('mediumMoves').textContent = stats.medium.bestMoves || '--';
+                document.getElementById('mediumWins').textContent = stats.medium.wins || 0;
+            }
+            if (stats.hard) {
+                document.getElementById('hardTime').textContent = stats.hard.bestTime ? `${stats.hard.bestTime}s` : '--';
+                document.getElementById('hardMoves').textContent = stats.hard.bestMoves || '--';
+                document.getElementById('hardWins').textContent = stats.hard.wins || 0;
+            }
+
+            if (stats.multiplayer) {
+                document.getElementById('p1Wins').textContent = stats.multiplayer.p1Wins || 0;
+                document.getElementById('p2Wins').textContent = stats.multiplayer.p2Wins || 0;
+                document.getElementById('draws').textContent = stats.multiplayer.draws || 0;
+            }
+
+            if (stats.badges) {
+                if (stats.badges.first) document.getElementById('badge-first').classList.add('unlocked');
+                if (stats.badges.speed) document.getElementById('badge-speed').classList.add('unlocked');
+                if (stats.badges.master) document.getElementById('badge-master').classList.add('unlocked');
+                if (stats.badges.arena) document.getElementById('badge-arena').classList.add('unlocked');
+            }
+        }
+
+        function resetStats() {
+            if (confirm("Reset all high scores & badges?")) {
+                localStorage.removeItem('playlo_stats');
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
